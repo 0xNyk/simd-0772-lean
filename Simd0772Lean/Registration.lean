@@ -223,7 +223,7 @@ theorem pda_decode_ok_fields (data pk : Bytes) (h : decodePda data = .ok pk) :
     by_cases hd : data.take 4 = pdaDiscriminant
     · rw [ite_eq_left hd] at h
       cases h
-      exact ⟨by simp only [pdaLen, mldsa44PkLen] at hl; omega, hd, rfl⟩
+      exact ⟨by simp only [pdaLen, mldsa44PkLen] at hl; exact Decidable.of_not_not hl, hd, rfl⟩
     · rw [ite_eq_right hd] at h; cases h
 
 /-! ## Proof-of-possession message -/

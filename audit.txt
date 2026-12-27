@@ -138,28 +138,30 @@ Simd0772Lean.WireError.shredVersionMismatch.sizeOf_spec does not depend on any a
 Simd0772Lean.WireError.unsupportedVersion.inj does not depend on any axioms
 Simd0772Lean.WireError.unsupportedVersion.injEq depends on axioms: [propext]
 Simd0772Lean.WireError.unsupportedVersion.sizeOf_spec does not depend on any axioms
-Simd0772Lean.acceptsSignature.eq_1 does not depend on any axioms
-Simd0772Lean.activation_delay_covers_both_records depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.activation_delay_covers_both_records depends on axioms: [Quot.sound, propext]
 Simd0772Lean.adjacent_epoch_safety_across_rotation depends on axioms: [Quot.sound, propext]
 Simd0772Lean.admitted_keys_unique depends on axioms: [Quot.sound, propext]
 Simd0772Lean.admitted_subset depends on axioms: [propext]
 Simd0772Lean.builtUnderKeyRequirement.eq_1 does not depend on any axioms
 Simd0772Lean.capacity_count_le depends on axioms: [Quot.sound, propext]
 Simd0772Lean.capacity_mem depends on axioms: [propext]
-Simd0772Lean.capacity_new_key_below_cap depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.capacity_new_key_below_cap depends on axioms: [Quot.sound, propext]
 Simd0772Lean.chain_transitive does not depend on any axioms
 Simd0772Lean.checkInstruction.eq_1 does not depend on any axioms
 Simd0772Lean.chunkSigRange.eq_1 does not depend on any axioms
 Simd0772Lean.chunkSigRange.eq_2 does not depend on any axioms
 Simd0772Lean.chunkSigRange.eq_3 does not depend on any axioms
 Simd0772Lean.chunkSigRange.eq_4 does not depend on any axioms
-Simd0772Lean.chunk_decode_encode depends on axioms: [Classical.choice, Quot.sound, propext]
-Simd0772Lean.chunk_decode_exact_length depends on axioms: [Classical.choice, Quot.sound, propext]
-Simd0772Lean.chunk_encode_decode depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.chunk_decode_encode depends on axioms: [Quot.sound, propext]
+Simd0772Lean.chunk_decode_exact_length depends on axioms: [Quot.sound, propext]
+Simd0772Lean.chunk_encode_decode depends on axioms: [Quot.sound, propext]
 Simd0772Lean.chunk_ranges_partition_signature does not depend on any axioms
-Simd0772Lean.chunk_split_concat depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.chunk_split_concat depends on axioms: [Quot.sound, propext]
+Simd0772Lean.contiguousFrom.eq_1 does not depend on any axioms
+Simd0772Lean.contiguousFrom.eq_2 does not depend on any axioms
 Simd0772Lean.contiguous_epoch_chain_safety depends on axioms: [Quot.sound, propext]
-Simd0772Lean.decodeChunk_ok_inv depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.contiguous_epochs_have_proofs depends on axioms: [Quot.sound, propext]
+Simd0772Lean.decodeChunk_ok_inv depends on axioms: [propext]
 Simd0772Lean.decodePda.eq_1 does not depend on any axioms
 Simd0772Lean.decodeRegister.eq_1 does not depend on any axioms
 Simd0772Lean.decodeUnregister.eq_1 does not depend on any axioms
@@ -174,7 +176,7 @@ Simd0772Lean.encU16LE.eq_1 does not depend on any axioms
 Simd0772Lean.encU32LE.eq_1 does not depend on any axioms
 Simd0772Lean.encU64LE.eq_1 does not depend on any axioms
 Simd0772Lean.encodeChunk.eq_1 does not depend on any axioms
-Simd0772Lean.encodeChunk_fields depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.encodeChunk_fields depends on axioms: [Quot.sound, propext]
 Simd0772Lean.encodeChunk_getD0 depends on axioms: [propext]
 Simd0772Lean.encodeChunk_getD1 depends on axioms: [propext]
 Simd0772Lean.encodeChunk_length depends on axioms: [Quot.sound, propext]
@@ -182,10 +184,9 @@ Simd0772Lean.encodePda.eq_1 does not depend on any axioms
 Simd0772Lean.encodePda_length depends on axioms: [propext]
 Simd0772Lean.encodeRegister.eq_1 does not depend on any axioms
 Simd0772Lean.encodeRegister_length depends on axioms: [propext]
-Simd0772Lean.envelopeVersion.eq_1 does not depend on any axioms
 Simd0772Lean.epoch_before_delay_uses_unchecked_record depends on axioms: [propext]
 Simd0772Lean.evictOldest_mem depends on axioms: [propext]
-Simd0772Lean.evictOldest_strict depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.evictOldest_strict depends on axioms: [Quot.sound, propext]
 Simd0772Lean.exactly_20_breaks_safety does not depend on any axioms
 Simd0772Lean.exactly_20_not_sufficient depends on axioms: [Quot.sound, propext]
 Simd0772Lean.excludeSharedKeys.eq_1 does not depend on any axioms
@@ -195,13 +196,15 @@ Simd0772Lean.expectedPayloadLen.eq_1 does not depend on any axioms
 Simd0772Lean.expected_datagram_lengths does not depend on any axioms
 Simd0772Lean.filter_eraseIdx_length_of_true depends on axioms: [propext]
 Simd0772Lean.filter_filter_length_le depends on axioms: [Quot.sound, propext]
-Simd0772Lean.findIdx?_getElem?_some depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.findIdx?_getElem?_some depends on axioms: [Quot.sound, propext]
 Simd0772Lean.findPartial_mem depends on axioms: [propext]
 Simd0772Lean.foldl_add_shift depends on axioms: [Quot.sound, propext]
 Simd0772Lean.foldl_add_zero depends on axioms: [Quot.sound, propext]
 Simd0772Lean.foldl_min_mem depends on axioms: [propext]
 Simd0772Lean.freshPartial.eq_1 does not depend on any axioms
+Simd0772Lean.gap_allows_conflicting_direct_proofs does not depend on any axioms
 Simd0772Lean.gap_breaks_contiguous_hypothesis depends on axioms: [propext]
+Simd0772Lean.gap_fork_later_epoch_withheld does not depend on any axioms
 Simd0772Lean.gap_withholds_later_epochs does not depend on any axioms
 Simd0772Lean.guardedQuorum.eq_1 does not depend on any axioms
 Simd0772Lean.guarded_rejects_zero depends on axioms: [propext]
@@ -209,23 +212,29 @@ Simd0772Lean.headerLen.eq_1 does not depend on any axioms
 Simd0772Lean.honest_overlap_of_byz_lt_20 depends on axioms: [Quot.sound, propext]
 Simd0772Lean.indicator.eq_1 does not depend on any axioms
 Simd0772Lean.indicator_eq does not depend on any axioms
-Simd0772Lean.ingest_per_voter_bound depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.ingest_per_voter_bound depends on axioms: [Quot.sound, propext]
 Simd0772Lean.ingest_preserves depends on axioms: [propext]
-Simd0772Lean.intersection_signers_admitted_both depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.intersection_signers_admitted_both depends on axioms: [Quot.sound, propext]
 Simd0772Lean.keyUses_pos_of_mem depends on axioms: [propext]
 Simd0772Lean.late_proof_releases_pending_in_order does not depend on any axioms
 Simd0772Lean.leVal.eq_1 does not depend on any axioms
 Simd0772Lean.leVal.eq_2 does not depend on any axioms
-Simd0772Lean.leVal_encLE depends on axioms: [Classical.choice, Quot.sound, propext]
-Simd0772Lean.leVal_encLE_of_lt depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.leVal_encLE depends on axioms: [Quot.sound, propext]
+Simd0772Lean.leVal_encLE_of_lt depends on axioms: [Quot.sound, propext]
 Simd0772Lean.leVal_lt depends on axioms: [Quot.sound, propext]
-Simd0772Lean.mem_eraseDups_iff depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.memNat.eq_1 does not depend on any axioms
+Simd0772Lean.memNat.eq_2 does not depend on any axioms
+Simd0772Lean.memNat_iff depends on axioms: [propext]
+Simd0772Lean.mem_dedupNat depends on axioms: [propext]
+Simd0772Lean.mem_eraseDups_iff depends on axioms: [propext]
 Simd0772Lean.mem_excludeSharedKeys depends on axioms: [propext]
+Simd0772Lean.mem_on_chain_with_head depends on axioms: [Quot.sound, propext]
 Simd0772Lean.mem_removePartial depends on axioms: [propext]
-Simd0772Lean.mem_signerSet depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.mem_signerSet depends on axioms: [Quot.sound, propext]
 Simd0772Lean.min?_mem depends on axioms: [propext]
 Simd0772Lean.mldsa44PkLen.eq_1 does not depend on any axioms
 Simd0772Lean.mldsa44SigLen.eq_1 does not depend on any axioms
+Simd0772Lean.mod_mul_256 depends on axioms: [Quot.sound, propext]
 Simd0772Lean.oldestSlot_mem depends on axioms: [Quot.sound, propext]
 Simd0772Lean.pdaDiscriminant.eq_1 does not depend on any axioms
 Simd0772Lean.pdaDiscriminant_is_le_u32 does not depend on any axioms
@@ -234,7 +243,7 @@ Simd0772Lean.pdaLen_eq does not depend on any axioms
 Simd0772Lean.pdaSeedTag_length does not depend on any axioms
 Simd0772Lean.pda_decode_encode depends on axioms: [propext]
 Simd0772Lean.pda_decode_exact_length depends on axioms: [propext]
-Simd0772Lean.pda_decode_ok_fields depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.pda_decode_ok_fields does not depend on any axioms
 Simd0772Lean.permanent_gap_stops_reporting does not depend on any axioms
 Simd0772Lean.popContext_length does not depend on any axioms
 Simd0772Lean.popMessage.eq_1 does not depend on any axioms
@@ -255,14 +264,15 @@ Simd0772Lean.qavvi_late_rotation_sequence does not depend on any axioms
 Simd0772Lean.quorum_intersection_ge_20 depends on axioms: [Quot.sound, propext]
 Simd0772Lean.reassembly_never_mixes_vote_accounts depends on axioms: [propext]
 Simd0772Lean.reassembly_order_independent depends on axioms: [propext]
-Simd0772Lean.reassembly_per_voter_bound depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.reassembly_per_voter_bound depends on axioms: [Quot.sound, propext]
 Simd0772Lean.reassembly_uses_slot_epoch_map does not depend on any axioms
 Simd0772Lean.registerInstructionLen.eq_1 does not depend on any axioms
 Simd0772Lean.registerInstructionLen_eq does not depend on any axioms
-Simd0772Lean.register_decode_encode_trailing depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.register_decode_encode_trailing depends on axioms: [Quot.sound, propext]
 Simd0772Lean.register_decode_ok_fields depends on axioms: [Quot.sound, propext]
 Simd0772Lean.register_decode_short_rejected depends on axioms: [propext]
-Simd0772Lean.register_decode_trailing_ignored depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.register_decode_trailing_ignored depends on axioms: [Quot.sound, propext]
+Simd0772Lean.released_epoch_is_contiguous depends on axioms: [Quot.sound, propext]
 Simd0772Lean.removal_next_selection_matches_registration_cadence does not depend on any axioms
 Simd0772Lean.replace_count_le depends on axioms: [Quot.sound, propext]
 Simd0772Lean.reportable_monotone_in_slot does not depend on any axioms
@@ -274,7 +284,7 @@ Simd0772Lean.set_sources does not depend on any axioms
 Simd0772Lean.shared_key_excluded_all depends on axioms: [Quot.sound, propext]
 Simd0772Lean.signerSet.eq_1 does not depend on any axioms
 Simd0772Lean.signingMessage.eq_1 does not depend on any axioms
-Simd0772Lean.signing_message_injective depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.signing_message_injective depends on axioms: [Quot.sound, propext]
 Simd0772Lean.signing_message_length_40 depends on axioms: [propext]
 Simd0772Lean.single_epoch_quorum_unsafe_under_churn does not depend on any axioms
 Simd0772Lean.sourcesResolve_set depends on axioms: [propext]
@@ -288,13 +298,15 @@ Simd0772Lean.submit_records depends on axioms: [propext]
 Simd0772Lean.takeExact.eq_1 does not depend on any axioms
 Simd0772Lean.takeExact.eq_2 does not depend on any axioms
 Simd0772Lean.takeExact.eq_3 does not depend on any axioms
-Simd0772Lean.takeExact_append depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.takeExact_append depends on axioms: [propext]
 Simd0772Lean.takeExact_none_iff depends on axioms: [Quot.sound, propext]
 Simd0772Lean.takeExact_some_length depends on axioms: [propext]
+Simd0772Lean.take_add_constructive depends on axioms: [propext]
+Simd0772Lean.tracker_released_blocks_on_one_chain depends on axioms: [Quot.sound, propext]
 Simd0772Lean.two_le_filter_length depends on axioms: [Quot.sound, propext]
 Simd0772Lean.u8_toNat_ofNat_of_lt depends on axioms: [Quot.sound, propext]
 Simd0772Lean.unique_key_admitted depends on axioms: [propext]
-Simd0772Lean.unique_keys_one_signature_one_account depends on axioms: [Classical.choice, Quot.sound, propext]
+Simd0772Lean.unique_keys_one_signature_one_account depends on axioms: [Quot.sound, propext]
 Simd0772Lean.unregister_decode_short_rejected depends on axioms: [propext]
 Simd0772Lean.voterCount_append_fresh depends on axioms: [propext]
 Simd0772Lean.voterCount_append_one depends on axioms: [propext]

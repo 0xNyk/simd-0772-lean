@@ -207,6 +207,7 @@ dependencies = [
 [[package]]
 name = "simd-0772-verifier"
 version = "0.2.0"
+source = "git+https://github.com/0xNyk/simd-0772-verifier?rev=ec45f9b6b1d9b7ea670bc88217e86e234e1f1847#ec45f9b6b1d9b7ea670bc88217e86e234e1f1847"
 dependencies = [
  "fips204",
 ]

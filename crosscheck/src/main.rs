@@ -181,16 +181,57 @@ fn main() {
                 let e = record(&v["epoch"]);
                 let e1 = record(&v["next"]);
                 let votes: Vec<PqfVote> = v["votes"].as_array().unwrap().iter().map(mk_vote).collect();
-                let r = match verify_direct_proof(&e, &e1, v["slot"].as_u64().unwrap(), block_bytes(v["block"].as_u64().unwrap()), &votes) {
-                    Ok(p) => json!({"ok": true, "signers": p.valid_signer_count}),
-                    Err(e) => json!({"ok": false, "error": verify_err(&e)}),
+                let stake_of = |rec: &Value, acct_id: u64| -> u64 {
+                    rec["entries"].as_array().unwrap().iter()
+                        .find(|en| en["account"].as_u64().unwrap() == acct_id)
+                        .map(|en| en["stake"].as_u64().unwrap())
+                        .unwrap_or(0)
                 };
-                // compare against guarded Lean verdict, reduced to ok/error and signer count
+                let r = match verify_direct_proof(&e, &e1, v["slot"].as_u64().unwrap(), block_bytes(v["block"].as_u64().unwrap()), &votes) {
+                    Ok(p) => json!({
+                        "ok": true,
+                        "epoch": p.epoch,
+                        "slot": p.slot,
+                        "block": p.block_id[0],
+                        "signer_count": p.valid_signer_count,
+                        "current_epoch_stake": p.current_epoch_stake.to_string(),
+                        "current_epoch_total": p.current_epoch_total.to_string(),
+                        "next_epoch_stake": p.next_epoch_stake.to_string(),
+                        "next_epoch_total": p.next_epoch_total.to_string(),
+                    }),
+                    Err(err) => json!({"ok": false, "error": verify_err(&err)}),
+                };
+                // Rust v0.2.0 does not return the signer accounts. Compare every
+                // field it does return, and check that the stake sums of the
+                // exact Lean signer list equal the Rust stake tallies.
                 let lg = &v["lean_guarded"];
                 let lean = if lg["ok"].as_bool().unwrap() {
-                    json!({"ok": true, "signers": lg["signers"].as_array().unwrap().len()})
+                    let mut signers: Vec<u64> = lg["signers"].as_array().unwrap().iter().map(|x| x.as_u64().unwrap()).collect();
+                    signers.sort_unstable();
+                    let se: u128 = signers.iter().map(|a| stake_of(&v["epoch"], *a) as u128).sum();
+                    let sn: u128 = signers.iter().map(|a| stake_of(&v["next"], *a) as u128).sum();
+                    let te: u128 = v["epoch"]["entries"].as_array().unwrap().iter().map(|en| en["stake"].as_u64().unwrap() as u128).sum();
+                    let tn: u128 = v["next"]["entries"].as_array().unwrap().iter().map(|en| en["stake"].as_u64().unwrap() as u128).sum();
+                    json!({
+                        "ok": true,
+                        "epoch": v["epoch"]["epoch"],
+                        "slot": v["slot"],
+                        "block": v["block"],
+                        "signer_count": signers.len(),
+                        "signers": signers,
+                        "current_epoch_stake": se.to_string(),
+                        "current_epoch_total": te.to_string(),
+                        "next_epoch_stake": sn.to_string(),
+                        "next_epoch_total": tn.to_string(),
+                    })
                 } else { lg.clone() };
-                (r, lean, "")
+                // Drop the Lean-only signer list before equality, after using it for stakes.
+                let lean_cmp = if lean["ok"].as_bool() == Some(true) {
+                    let mut o = lean.clone();
+                    o.as_object_mut().unwrap().remove("signers");
+                    o
+                } else { lean.clone() };
+                (r, lean_cmp, "")
             }
             "tracker_sequence" => {
                 let mut t = CrossEpochFinalityTracker::new(v["activation"].as_u64().unwrap());

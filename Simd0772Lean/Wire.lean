@@ -55,15 +55,26 @@ theorem chunk_ranges_partition_signature :
   match i, hi with
   | n + 3, _ => rfl
 
+/-- Constructive replacement for `List.take_add`, whose library proof depends on
+`Classical.choice`. -/
+theorem take_add_constructive {α : Type} : ∀ (l : List α) (i j : Nat),
+    l.take (i + j) = l.take i ++ (l.drop i).take j
+  | [], _, _ => by simp
+  | _ :: _, 0, _ => by simp
+  | x :: xs, i + 1, j => by
+    simp only [Nat.succ_add, List.take_succ_cons, List.drop_succ_cons]
+    rw [take_add_constructive xs i j]
+    simp
+
 /-- Splitting a 2,420-byte signature at the chunk boundaries and concatenating
 the three pieces gives back the signature. -/
 theorem chunk_split_concat (sig : Bytes) (h : sig.length = mldsa44SigLen) :
     sig.take 1080 ++ (sig.drop 1080).take 1080 ++ (sig.drop 2160).take 260 = sig := by
   have e1 : sig.take 1080 ++ (sig.drop 1080).take 1080 = sig.take 2160 := by
-    have := List.take_add (l := sig) (i := 1080) (j := 1080)
+    have := take_add_constructive (l := sig) (i := 1080) (j := 1080)
     simpa using this.symm
   have e2 : sig.take 2160 ++ (sig.drop 2160).take 260 = sig.take 2420 := by
-    have := List.take_add (l := sig) (i := 2160) (j := 260)
+    have := take_add_constructive (l := sig) (i := 2160) (j := 260)
     simpa using this.symm
   rw [e1, e2]
   have h3 : sig.length ≤ 2420 := by simp [mldsa44SigLen] at h; omega
@@ -196,27 +207,28 @@ theorem decodeChunk_ok_inv (d : Bytes) (sv : Nat) (c : VoteChunk)
     c = ⟨(d.getD 0 0).toNat, (d.getD 1 0).toNat, leVal ((d.drop 2).take 2),
           leVal ((d.drop 4).take 8), (d.drop 12).take 32, d.drop 44⟩ := by
   unfold decodeChunk at h
-  split at h
-  · cases h
-  · rename_i h1
-    split at h
-    · cases h
-    · rename_i h2
-      split at h
-      · cases h
-      · rename_i expected hx
-        split at h
-        · cases h
-        · rename_i h3
-          split at h
-          · cases h
-          · rename_i h4
+  by_cases hshort : d.length < headerLen
+  · rw [ite_eq_left hshort] at h; cases h
+  · rw [ite_eq_right hshort] at h
+    by_cases hver : (d.getD 0 0).toNat ≠ envelopeVersion
+    · rw [ite_eq_left hver] at h; cases h
+    · rw [ite_eq_right hver] at h
+      generalize hx : expectedDatagramLen (d.getD 1 0).toNat = m at h
+      cases m with
+      | none => cases h
+      | some expected =>
+        dsimp at h
+        by_cases hlen : d.length ≠ expected
+        · rw [ite_eq_left hlen] at h; cases h
+        · rw [ite_eq_right hlen] at h
+          by_cases hsh : leVal ((d.drop 2).take 2) ≠ sv
+          · rw [ite_eq_left hsh] at h; cases h
+          · rw [ite_eq_right hsh] at h
             cases h
-            refine ⟨by simp [headerLen] at h1; omega, by simp only [envelopeVersion] at h2; omega, ?_,
-              by omega, rfl⟩
-            rw [hx]
-            simp at h3
-            rw [h3]
+            refine ⟨by simp [headerLen] at hshort; omega, Decidable.of_not_not hver, ?_,
+              Decidable.of_not_not hsh, rfl⟩
+            have : d.length = expected := Decidable.of_not_not hlen
+            rw [this]
 
 /-- Decoding succeeds only for a datagram of the exact length for its index, with
 version 2 and the receiver's shred version (lines 315-316, 331-333). -/

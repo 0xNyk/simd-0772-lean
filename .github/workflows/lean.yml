@@ -28,7 +28,7 @@ jobs:
         run: |
           lake env leanchecker Simd0772Lean.Bytes Simd0772Lean.Registration Simd0772Lean.Wire \
             Simd0772Lean.Admission Simd0772Lean.Reassembly Simd0772Lean.Quorum \
-            Simd0772Lean.Safety Simd0772Lean.Tracker Simd0772Lean.Vectors
+            Simd0772Lean.Safety Simd0772Lean.Tracker Simd0772Lean.Vectors Simd0772Lean.TrackerSafety
 
       - name: Conformance vectors
         run: |

@@ -43,6 +43,39 @@ theorem encLE_length (w n : Nat) : (encLE w n).length = w := by
   | zero => rfl
   | succ w ih => simp [encLE, ih]
 
+/-- Constructive form of `Nat.mod_mul` for base 256.
+The library proof of `Nat.mod_mul` goes through `Nat.div_lt_of_lt_mul`,
+which depends on `Classical.choice`. This proof does not. -/
+theorem mod_mul_256 (x w : Nat) :
+    x % (256 * 256 ^ w) = x % 256 + 256 * (x / 256 % 256 ^ w) := by
+  have hx : 256 * (x / 256) + x % 256 = x := Nat.div_add_mod x 256
+  have hq : 256 ^ w * (x / 256 / 256 ^ w) + x / 256 % 256 ^ w = x / 256 :=
+    Nat.div_add_mod (x / 256) (256 ^ w)
+  have hr : x / 256 % 256 ^ w < 256 ^ w := Nat.mod_lt _ (Nat.pow_pos (by decide))
+  have hs : x % 256 < 256 := Nat.mod_lt _ (by decide)
+  have hlt : x % 256 + 256 * (x / 256 % 256 ^ w) < 256 * 256 ^ w := by
+    have h1 : 256 * (x / 256 % 256 ^ w + 1) ≤ 256 * 256 ^ w :=
+      Nat.mul_le_mul_left 256 hr
+    rw [Nat.mul_add, Nat.mul_one] at h1
+    omega
+  have hsplit :
+      x = (x % 256 + 256 * (x / 256 % 256 ^ w)) + (256 * 256 ^ w) * (x / 256 / 256 ^ w) := by
+    have hdist : 256 * (256 ^ w * (x / 256 / 256 ^ w) + x / 256 % 256 ^ w) =
+        256 * 256 ^ w * (x / 256 / 256 ^ w) + 256 * (x / 256 % 256 ^ w) := by
+      rw [Nat.mul_add, Nat.mul_assoc]
+    calc
+      x = 256 * (x / 256) + x % 256 := hx.symm
+      _ = 256 * (256 ^ w * (x / 256 / 256 ^ w) + x / 256 % 256 ^ w) + x % 256 := by rw [hq]
+      _ = (x % 256 + 256 * (x / 256 % 256 ^ w)) + (256 * 256 ^ w) * (x / 256 / 256 ^ w) := by
+        rw [hdist]; omega
+  calc
+    x % (256 * 256 ^ w)
+        = ((x % 256 + 256 * (x / 256 % 256 ^ w)) +
+            (256 * 256 ^ w) * (x / 256 / 256 ^ w)) % (256 * 256 ^ w) := by rw [← hsplit]
+    _ = (x % 256 + 256 * (x / 256 % 256 ^ w)) % (256 * 256 ^ w) :=
+        Nat.add_mul_mod_self_left _ _ _
+    _ = x % 256 + 256 * (x / 256 % 256 ^ w) := Nat.mod_eq_of_lt hlt
+
 theorem leVal_encLE (w n : Nat) : leVal (encLE w n) = n % 256 ^ w := by
   induction w generalizing n with
   | zero => simp [encLE, leVal, Nat.mod_one]
@@ -52,7 +85,7 @@ theorem leVal_encLE (w n : Nat) : leVal (encLE w n) = n % 256 ^ w := by
     rw [hmod]
     have hpow : 256 ^ (w + 1) = 256 * 256 ^ w := by
       rw [Nat.pow_succ, Nat.mul_comm]
-    rw [hpow, Nat.mod_mul]
+    rw [hpow, mod_mul_256]
 
 theorem leVal_encLE_of_lt (w n : Nat) (h : n < 256 ^ w) : leVal (encLE w n) = n := by
   rw [leVal_encLE, Nat.mod_eq_of_lt h]
@@ -100,10 +133,10 @@ theorem takeExact_append (n : Nat) (xs rest : Bytes) (h : xs.length = n) :
   | zero =>
     cases xs with
     | nil => rfl
-    | cons b t => simp at h
+    | cons b t => cases h
   | succ n ih =>
     cases xs with
-    | nil => simp at h
+    | nil => cases h
     | cons b t =>
       simp only [List.length_cons, Nat.succ.injEq] at h
       simp [takeExact, ih t h]

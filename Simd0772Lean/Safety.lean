@@ -205,4 +205,59 @@ theorem zero_total_excludes_strict_byzantine_bound (r : Record) (byz : Nat → B
   unfold byzantineBound at hb
   omega
 
+
+/-! ## Protocol-level gap fork
+
+If the contiguous-epoch rule is dropped, a direct proof in epoch `E` and a
+direct proof in epoch `E + 2` can finalize conflicting blocks while every
+record still has strictly less than 20% Byzantine stake, provided epoch
+`E + 1` has no direct proof.
+
+Records of epochs `E` and `E + 1` (used by the proof in `E`):
+accounts 1 (Byzantine, 15), 2 (honest, 50), 3 (honest, 35). Total 100.
+`B1` is signed by accounts 1 and 2, stake 65 in both records.
+
+Records of epochs `E + 2` and `E + 3` (used by the proof in `E + 2`):
+accounts 1 (Byzantine, 15), 4 (honest, 50), 3 (honest, 35). Total 100.
+`B2` is signed by accounts 1 and 4, stake 65 in both records.
+
+Account 2 is absent from the later records and account 4 is absent from the
+earlier records, so no honest account signed both blocks. The Byzantine
+account 1 signed both. Each record has Byzantine stake 15, and `5 * 15 < 100`.
+-/
+
+def gapRecEarly : Record := [⟨1, 15⟩, ⟨2, 50⟩, ⟨3, 35⟩]
+def gapRecLate : Record := [⟨1, 15⟩, ⟨4, 50⟩, ⟨3, 35⟩]
+
+def gapB1 : Blk := ⟨1050, 1⟩
+def gapB2 : Blk := ⟨1250, 2⟩
+
+def gapProofB1 : DirectProof := ⟨10, gapB1, fun a => decide (a = 1 ∨ a = 2)⟩
+def gapProofB2 : DirectProof := ⟨12, gapB2, fun a => decide (a = 1 ∨ a = 4)⟩
+
+def gapByz : Nat → Bool := fun a => decide (a = 1)
+
+/-- Two conflicting blocks, one in epoch 10 and one in epoch 12, both have valid
+dual-epoch direct proofs, every involved record has Byzantine stake strictly
+below 20%, and the blocks are distinct. Epoch 11 is the missing direct proof:
+the two proofs do not share a record, so the adjacent-epoch overlap does not
+apply. This is why reporting must withhold epoch 12 until epoch 11 has a proof. -/
+theorem gap_allows_conflicting_direct_proofs :
+    proofQuorum gapRecEarly gapRecEarly gapProofB1 ∧
+    proofQuorum gapRecLate gapRecLate gapProofB2 ∧
+    byzantineBound gapRecEarly gapByz ∧
+    byzantineBound gapRecLate gapByz ∧
+    gapB1 ≠ gapB2 ∧
+    gapProofB1.epoch + 2 = gapProofB2.epoch ∧
+    counted gapRecEarly gapRecEarly gapProofB1.signed 2 = true ∧
+    counted gapRecLate gapRecLate gapProofB2.signed 2 = false ∧
+    counted gapRecEarly gapRecEarly gapProofB1.signed 4 = false ∧
+    counted gapRecLate gapRecLate gapProofB2.signed 4 = true := by
+  refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ?_, ?_, by decide, by decide,
+    by decide, by decide, by decide, by decide⟩
+  · unfold byzantineBound; decide
+  · unfold byzantineBound; decide
+
+
 end Simd0772Lean
+

@@ -322,6 +322,13 @@ def proofVectors : List Vec :=
       [⟨1, 10, true, 1050, 1⟩, ⟨2, 20, false, 1050, 1⟩]
   , proofVector "proof_late_rotation_uses_E_key" (rec100 11 three) (rec100 12 [(1, 35, 10), (2, 30, 21), (3, 35, 30)])
       1199 1 [⟨1, 10, true, 1199, 1⟩, ⟨2, 21, true, 1199, 1⟩]
+  , proofVector "proof_current_59_next_60_fails" (rec100 10 [(1, 59, 1), (2, 41, 2)])
+      (rec100 11 [(1, 60, 1), (2, 40, 2)]) 1050 1 [⟨1, 1, true, 1050, 1⟩]
+  , proofVector "proof_large_u64_stakes" (rec100 10 [(1, 9223372036854775808, 1), (2, 9223372036854775808, 2)])
+      (rec100 11 [(1, 9223372036854775808, 1), (2, 9223372036854775808, 2)]) 1050 1
+      [⟨1, 1, true, 1050, 1⟩, ⟨2, 2, true, 1050, 1⟩]
+  , proofVector "proof_duplicate_signer_three_copies" (rec100 10 three) (rec100 11 three) 1050 1
+      [⟨1, 10, true, 1050, 1⟩, ⟨1, 10, true, 1050, 1⟩, ⟨1, 10, true, 1050, 1⟩, ⟨2, 20, true, 1050, 1⟩]
   , proofVector "proof_late_rotation_historical_key" (rec100 11 three)
       (rec100 12 [(1, 35, 10), (2, 30, 21), (3, 35, 30)])
       1199 1 [⟨1, 10, true, 1199, 1⟩, ⟨2, 20, true, 1199, 1⟩]

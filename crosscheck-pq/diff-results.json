@@ -1,0 +1,475 @@
+{
+  "compared": 20,
+  "diverged": 3,
+  "match": 17,
+  "rows": [
+    {
+      "id": "proof_happy_65",
+      "kind": "direct_proof",
+      "lean": {
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ]
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": true,
+        "meets_e1": true,
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ],
+        "stake_e": 65,
+        "stake_e1": 65
+      }
+    },
+    {
+      "id": "proof_60_and_59_fails",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "InsufficientNextEpochStake",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": true,
+        "meets_e1": false,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 60,
+        "stake_e1": 59
+      }
+    },
+    {
+      "id": "proof_exactly_60_passes",
+      "kind": "direct_proof",
+      "lean": {
+        "ok": true,
+        "signers": [
+          1
+        ]
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": true,
+        "meets_e1": true,
+        "ok": true,
+        "signers": [
+          1
+        ],
+        "stake_e": 60,
+        "stake_e1": 60
+      }
+    },
+    {
+      "id": "proof_duplicate_vote_not_double_counted",
+      "kind": "direct_proof",
+      "lean": {
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ]
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": true,
+        "meets_e1": true,
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ],
+        "stake_e": 65,
+        "stake_e1": 65
+      }
+    },
+    {
+      "id": "proof_signer_only_in_E_not_counted",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "InsufficientCurrentEpochStake",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": false,
+        "meets_e1": false,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 35,
+        "stake_e1": 35
+      }
+    },
+    {
+      "id": "proof_zero_total_stake",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "ZeroTotalStake",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "error": "ZeroTotalStake { epoch: 10 }",
+        "ok": false
+      }
+    },
+    {
+      "id": "proof_slot_outside_epoch",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "SlotOutsideEpoch",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "error": "SlotOutOfEpochRange { epoch: 10, slot: 1150, first_slot: 1000, last_slot: 1099 }",
+        "ok": false
+      }
+    },
+    {
+      "id": "proof_next_epoch_not_adjacent",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "MissingEpochRecord",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "error": "NonConsecutiveEpochs { epoch_e: 10, epoch_e1: 12 }",
+        "ok": false
+      }
+    },
+    {
+      "id": "proof_inconsistent_target",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "InconsistentVoteTarget",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": false,
+        "meets_e1": false,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 35,
+        "stake_e1": 35
+      }
+    },
+    {
+      "id": "proof_invalid_signature_not_counted",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "InsufficientCurrentEpochStake",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": false,
+        "meets_e1": false,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 35,
+        "stake_e1": 35
+      }
+    },
+    {
+      "id": "proof_late_rotation_uses_E_key",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "InsufficientCurrentEpochStake",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": false,
+        "meets_e1": false,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 35,
+        "stake_e1": 35
+      }
+    },
+    {
+      "id": "proof_current_59_next_60_fails",
+      "kind": "direct_proof",
+      "lean": {
+        "error": "InsufficientCurrentEpochStake",
+        "ok": false
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": false,
+        "meets_e1": true,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 59,
+        "stake_e1": 60
+      }
+    },
+    {
+      "id": "proof_large_u64_stakes",
+      "kind": "direct_proof",
+      "lean": {
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ]
+      },
+      "match": false,
+      "sdk": {
+        "error": "StakeOverflow { epoch: 10 }",
+        "ok": false
+      }
+    },
+    {
+      "id": "proof_duplicate_signer_three_copies",
+      "kind": "direct_proof",
+      "lean": {
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ]
+      },
+      "match": true,
+      "sdk": {
+        "meets_e": true,
+        "meets_e1": true,
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ],
+        "stake_e": 65,
+        "stake_e1": 65
+      }
+    },
+    {
+      "id": "proof_late_rotation_historical_key",
+      "kind": "direct_proof",
+      "lean": {
+        "ok": true,
+        "signers": [
+          1,
+          2
+        ]
+      },
+      "match": false,
+      "sdk": {
+        "meets_e": false,
+        "meets_e1": false,
+        "ok": false,
+        "signers": [
+          1
+        ],
+        "stake_e": 35,
+        "stake_e1": 35
+      }
+    },
+    {
+      "id": "tracker_qavvi_late_rotation",
+      "kind": "tracker_sequence",
+      "lean": [
+        {
+          "highest_contiguous": 10,
+          "highest_reportable": {
+            "block": 1,
+            "epoch": 10,
+            "slot": 1050
+          },
+          "ok": true,
+          "withheld": false
+        },
+        {
+          "highest_contiguous": 10,
+          "highest_reportable": {
+            "block": 1,
+            "epoch": 10,
+            "slot": 1050
+          },
+          "ok": true,
+          "withheld": true
+        },
+        {
+          "error": "InsufficientCurrentEpochStake"
+        },
+        {
+          "highest_contiguous": 12,
+          "highest_reportable": {
+            "block": 2,
+            "epoch": 12,
+            "slot": 1204
+          },
+          "ok": true,
+          "withheld": false
+        }
+      ],
+      "match": false,
+      "sdk": [
+        {
+          "highest_contiguous": 10,
+          "ok": true,
+          "withheld": false
+        },
+        {
+          "highest_contiguous": 10,
+          "ok": true,
+          "withheld": true
+        },
+        {
+          "error": "InsufficientStake"
+        },
+        {
+          "error": "InsufficientStake"
+        }
+      ]
+    },
+    {
+      "id": "tracker_gap_reverse_fill",
+      "kind": "tracker_sequence",
+      "lean": [
+        {
+          "highest_contiguous": 10,
+          "highest_reportable": {
+            "block": 1,
+            "epoch": 10,
+            "slot": 1050
+          },
+          "ok": true,
+          "withheld": false
+        },
+        {
+          "highest_contiguous": 10,
+          "highest_reportable": {
+            "block": 1,
+            "epoch": 10,
+            "slot": 1050
+          },
+          "ok": true,
+          "withheld": true
+        },
+        {
+          "highest_contiguous": 10,
+          "highest_reportable": {
+            "block": 1,
+            "epoch": 10,
+            "slot": 1050
+          },
+          "ok": true,
+          "withheld": true
+        },
+        {
+          "highest_contiguous": 13,
+          "highest_reportable": {
+            "block": 4,
+            "epoch": 13,
+            "slot": 1350
+          },
+          "ok": true,
+          "withheld": false
+        }
+      ],
+      "match": true,
+      "sdk": [
+        {
+          "highest_contiguous": 10,
+          "ok": true,
+          "withheld": false
+        },
+        {
+          "highest_contiguous": 10,
+          "ok": true,
+          "withheld": true
+        },
+        {
+          "highest_contiguous": 10,
+          "ok": true,
+          "withheld": true
+        },
+        {
+          "highest_contiguous": 13,
+          "ok": true,
+          "withheld": false
+        }
+      ]
+    },
+    {
+      "id": "tracker_before_activation",
+      "kind": "tracker_sequence",
+      "lean": [
+        {
+          "error": "EpochBeforeActivation"
+        }
+      ],
+      "match": true,
+      "sdk": [
+        {
+          "error": "EpochBeforeStart"
+        }
+      ]
+    },
+    {
+      "id": "tracker_slot_outside_epoch",
+      "kind": "tracker_sequence",
+      "lean": [
+        {
+          "error": "SlotOutsideEpoch"
+        }
+      ],
+      "match": true,
+      "sdk": [
+        {
+          "error": "SlotOutOfEpochRange { epoch: 10, slot: 1150, first_slot: 1000, last_slot: 1099 }"
+        }
+      ]
+    },
+    {
+      "id": "tracker_conflicting_slot_proof",
+      "kind": "tracker_sequence",
+      "lean": [
+        {
+          "highest_contiguous": 10,
+          "highest_reportable": {
+            "block": 1,
+            "epoch": 10,
+            "slot": 1050
+          },
+          "ok": true,
+          "withheld": false
+        },
+        {
+          "error": "ConflictingSlotProof"
+        }
+      ],
+      "match": true,
+      "sdk": [
+        {
+          "highest_contiguous": 10,
+          "ok": true,
+          "withheld": false
+        },
+        {
+          "error": "ConflictingEpochProof { epoch: 10, existing_slot: 1050, existing_block_id: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], new_slot: 1050, new_block_id: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] }"
+        }
+      ]
+    }
+  ]
+}

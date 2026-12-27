@@ -595,10 +595,35 @@ theorem min?_mem (xs : List Nat) (s : Nat) (h : xs.min? = some s) : s ∈ xs := 
     · rw [h1]; simp
     · simp [h1]
 
-theorem findIdx?_getElem?_some {α : Type} (p : α → Bool) (xs : List α) (i : Nat)
-    (h : xs.findIdx? p = some i) : ∃ x, xs[i]? = some x ∧ p x = true := by
-  obtain ⟨hi, hp, _⟩ := List.findIdx?_eq_some_iff_getElem.mp h
-  exact ⟨xs[i], List.getElem?_eq_getElem hi, hp⟩
+/-- If `findIdx?` returns `i`, index `i` holds an element satisfying `p`.
+Proved by induction instead of `List.findIdx?_eq_some_iff_getElem`, whose
+library proof uses `Classical.not_forall`. -/
+theorem findIdx?_getElem?_some {α : Type} (p : α → Bool) :
+    ∀ (xs : List α) (i : Nat), xs.findIdx? p = some i →
+      ∃ x, xs[i]? = some x ∧ p x = true
+  | [], _, h => by cases h
+  | x :: xs, i, h => by
+    rw [List.findIdx?_cons] at h
+    cases hp : p x with
+    | true =>
+      simp [hp] at h
+      subst h
+      exact ⟨x, rfl, hp⟩
+    | false =>
+      simp [hp] at h
+      cases i with
+      | zero =>
+        cases hf : xs.findIdx? p with
+        | none => simp [hf] at h
+        | some k => simp [hf] at h
+      | succ k =>
+        cases hf : xs.findIdx? p with
+        | none => simp [hf] at h
+        | some m =>
+          simp [hf] at h
+          subst h
+          obtain ⟨y, hy, py⟩ := findIdx?_getElem?_some p xs m hf
+          exact ⟨y, by simpa using hy, py⟩
 
 theorem oldestSlot_mem (buf : List Partial) (v : Account) (s : Nat)
     (h : oldestSlot buf v = some s) :

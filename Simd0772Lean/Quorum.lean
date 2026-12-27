@@ -51,15 +51,86 @@ structure VoteIn where
   deriving Repr, DecidableEq
 
 /-- Distinct vote accounts admitted in both records with a valid vote for `(slot, block)`. -/
+def memNat (a : Nat) : List Nat → Bool
+  | [] => false
+  | x :: xs => match decide (a = x) with
+    | true => true
+    | false => memNat a xs
+
+theorem memNat_iff (a : Nat) : ∀ xs : List Nat, memNat a xs = true ↔ a ∈ xs
+  | [] => by simp [memNat]
+  | x :: xs => by
+    cases h : decide (a = x) with
+    | true =>
+      have eq : a = x := of_decide_eq_true h
+      have step : memNat a (x :: xs) = true := by
+        show (match decide (a = x) with | true => true | false => memNat a xs) = true
+        rw [h]
+      rw [step]
+      constructor
+      · intro _; exact eq ▸ List.mem_cons_self
+      · intro _; rfl
+    | false =>
+      have ne : ¬ a = x := of_decide_eq_false h
+      have step : memNat a (x :: xs) = memNat a xs := by
+        show (match decide (a = x) with | true => true | false => memNat a xs) = memNat a xs
+        rw [h]
+      rw [step, memNat_iff a xs]
+      constructor
+      · intro hm; exact List.mem_cons_of_mem _ hm
+      · intro hm
+        rcases List.mem_cons.mp hm with eq | hm
+        · exact False.elim (ne eq)
+        · exact hm
+
+/-- Drop later duplicates, keeping the first occurrence. -/
+def dedupNat : List Nat → List Nat
+  | [] => []
+  | x :: xs => match memNat x xs with
+    | true => dedupNat xs
+    | false => x :: dedupNat xs
+
+theorem mem_dedupNat (a : Nat) (xs : List Nat) : a ∈ dedupNat xs ↔ a ∈ xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases h : memNat x xs with
+    | true =>
+      have step : dedupNat (x :: xs) = dedupNat xs := by
+        show (match memNat x xs with | true => dedupNat xs | false => x :: dedupNat xs) = dedupNat xs
+        rw [h]
+      rw [step, ih]
+      constructor
+      · intro ha; exact List.mem_cons_of_mem _ ha
+      · intro ha
+        rcases List.mem_cons.mp ha with heq | ha
+        · subst heq
+          exact (memNat_iff a xs).mp h
+        · exact ha
+    | false =>
+      have step : dedupNat (x :: xs) = x :: dedupNat xs := by
+        show (match memNat x xs with | true => dedupNat xs | false => x :: dedupNat xs) = x :: dedupNat xs
+        rw [h]
+      rw [step]
+      constructor
+      · intro ha
+        rcases List.mem_cons.mp ha with heq | ha
+        · exact heq ▸ List.mem_cons_self
+        · exact List.mem_cons_of_mem _ (ih.mp ha)
+      · intro ha
+        rcases List.mem_cons.mp ha with heq | ha
+        · exact heq ▸ List.mem_cons_self
+        · exact List.mem_cons_of_mem _ (ih.mpr ha)
+
 def signerSet (rE rE1 : Record) (slot block : Nat) (votes : List VoteIn) : List Nat :=
-  (votes.filter fun v => v.slot = slot && v.block = block && v.valid &&
-      admitted rE v.account && admitted rE1 v.account).map (·.account) |>.eraseDups
+  dedupNat ((votes.filter fun v => v.slot = slot && v.block = block && v.valid &&
+      admitted rE v.account && admitted rE1 v.account).map (·.account))
 
 theorem mem_signerSet (rE rE1 : Record) (slot block : Nat) (votes : List VoteIn) (a : Nat) :
     a ∈ signerSet rE rE1 slot block votes ↔
       ∃ v ∈ votes, v.account = a ∧ v.slot = slot ∧ v.block = block ∧ v.valid = true ∧
         admitted rE a = true ∧ admitted rE1 a = true := by
-  simp only [signerSet, List.mem_eraseDups, List.mem_map, List.mem_filter, Bool.and_eq_true,
+  simp only [signerSet, mem_dedupNat, List.mem_map, List.mem_filter, Bool.and_eq_true,
     decide_eq_true_eq]
   constructor
   · rintro ⟨v, ⟨hv, ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩⟩, rfl⟩
@@ -75,8 +146,8 @@ theorem intersection_signers_admitted_both (rE rE1 : Record) (slot block : Nat)
   obtain ⟨_, _, _, _, _, _, h4, h5⟩ := (mem_signerSet rE rE1 slot block votes a).mp h
   exact ⟨h4, h5⟩
 
-theorem mem_eraseDups_iff (a : Nat) (xs : List Nat) : a ∈ xs.eraseDups ↔ a ∈ xs :=
-  List.mem_eraseDups
+theorem mem_eraseDups_iff (a : Nat) (xs : List Nat) : a ∈ dedupNat xs ↔ a ∈ xs :=
+  mem_dedupNat a xs
 
 /-- The spec rule (lines 373-374), with no nonzero-total guard. -/
 def specQuorum (rE rE1 : Record) (S : List Nat) : Bool :=

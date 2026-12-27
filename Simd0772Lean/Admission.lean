@@ -145,15 +145,17 @@ theorem unique_keys_one_signature_one_account
     (hrec : ∀ c ∈ admitted, keyOf c.account = c.key)
     (huniq : ∀ a ∈ admitted, ∀ b ∈ admitted, a.key = b.key → a.account = b.account)
     (signingKey x y : Bytes)
-    (hx : (admitted.map (·.account)).contains x) (hy : (admitted.map (·.account)).contains y)
+    (hx : x ∈ admitted.map (·.account)) (hy : y ∈ admitted.map (·.account))
     (ax : acceptsSignature keyOf signingKey x = true)
     (ay : acceptsSignature keyOf signingKey y = true) : x = y := by
-  simp only [List.contains_iff_mem, List.mem_map] at hx hy
-  obtain ⟨cx, hcx, rfl⟩ := hx
-  obtain ⟨cy, hcy, rfl⟩ := hy
-  simp only [acceptsSignature, decide_eq_true_eq] at ax ay
+  obtain ⟨cx, hcx, hxeq⟩ := List.mem_map.mp hx
+  obtain ⟨cy, hcy, hyeq⟩ := List.mem_map.mp hy
+  subst hxeq
+  subst hyeq
+  have ax' : keyOf cx.account = signingKey := of_decide_eq_true ax
+  have ay' : keyOf cy.account = signingKey := of_decide_eq_true ay
   apply huniq cx hcx cy hcy
-  rw [← hrec cx hcx, ← hrec cy hcy, ax, ay]
+  rw [← hrec cx hcx, ← hrec cy hcy, ax', ay']
 
 /-! ## Activation delay (lines 280-289) -/
 
@@ -170,8 +172,9 @@ def builtUnderKeyRequirement (vatActivation k : Nat) : Bool := vatActivation + 1
 theorem activation_delay_covers_both_records (e k : Nat) (h : earliestVotingEpoch e ≤ k) :
     builtUnderKeyRequirement e k = true ∧ builtUnderKeyRequirement e (k + 1) = true := by
   simp only [earliestVotingEpoch] at h
-  simp [builtUnderKeyRequirement]
-  omega
+  constructor
+  · exact decide_eq_true (show e + 1 ≤ k by omega)
+  · exact decide_eq_true (show e + 1 ≤ k + 1 by omega)
 
 /-- The epoch just before the delay, `e + 1`, uses the set for `e + 1`, which was built
 at the boundary into `e`... and the set for `e`, built before activation. So at least

@@ -1,0 +1,9 @@
+[package]
+name = "simd-0772-pq-registry-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+pq-vote-verifier-sdk = { git = "https://github.com/socialitehermit/pq-vote-registry", rev = "38b2e871fa33d70b6bbceb16dc84b3ae55e88759" }
+serde_json = "1"

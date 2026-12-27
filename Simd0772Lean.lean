@@ -7,3 +7,4 @@ import Simd0772Lean.Quorum
 import Simd0772Lean.Safety
 import Simd0772Lean.Tracker
 import Simd0772Lean.Vectors
+import Simd0772Lean.TrackerSafety

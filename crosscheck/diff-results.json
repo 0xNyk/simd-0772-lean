@@ -1,6 +1,6 @@
 {
   "diverged": 0,
-  "match": 58,
+  "match": 61,
   "rows": [
     {
       "id": "register_ok",
@@ -763,13 +763,27 @@
       "id": "proof_happy_65",
       "kind": "direct_proof",
       "lean": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
         "ok": true,
-        "signers": 2
+        "signer_count": 2,
+        "slot": 1050
       },
       "match": true,
       "rust": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
         "ok": true,
-        "signers": 2
+        "signer_count": 2,
+        "slot": 1050
       }
     },
     {
@@ -789,26 +803,54 @@
       "id": "proof_exactly_60_passes",
       "kind": "direct_proof",
       "lean": {
+        "block": 1,
+        "current_epoch_stake": "60",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "60",
+        "next_epoch_total": "100",
         "ok": true,
-        "signers": 1
+        "signer_count": 1,
+        "slot": 1050
       },
       "match": true,
       "rust": {
+        "block": 1,
+        "current_epoch_stake": "60",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "60",
+        "next_epoch_total": "100",
         "ok": true,
-        "signers": 1
+        "signer_count": 1,
+        "slot": 1050
       }
     },
     {
       "id": "proof_duplicate_vote_not_double_counted",
       "kind": "direct_proof",
       "lean": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
         "ok": true,
-        "signers": 2
+        "signer_count": 2,
+        "slot": 1050
       },
       "match": true,
       "rust": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
         "ok": true,
-        "signers": 2
+        "signer_count": 2,
+        "slot": 1050
       }
     },
     {
@@ -903,16 +945,97 @@
       }
     },
     {
-      "id": "proof_late_rotation_historical_key",
+      "id": "proof_current_59_next_60_fails",
       "kind": "direct_proof",
       "lean": {
-        "ok": true,
-        "signers": 2
+        "error": "InsufficientCurrentEpochStake",
+        "ok": false
       },
       "match": true,
       "rust": {
+        "error": "InsufficientCurrentEpochStake",
+        "ok": false
+      }
+    },
+    {
+      "id": "proof_large_u64_stakes",
+      "kind": "direct_proof",
+      "lean": {
+        "block": 1,
+        "current_epoch_stake": "18446744073709551616",
+        "current_epoch_total": "18446744073709551616",
+        "epoch": 10,
+        "next_epoch_stake": "18446744073709551616",
+        "next_epoch_total": "18446744073709551616",
         "ok": true,
-        "signers": 2
+        "signer_count": 2,
+        "slot": 1050
+      },
+      "match": true,
+      "rust": {
+        "block": 1,
+        "current_epoch_stake": "18446744073709551616",
+        "current_epoch_total": "18446744073709551616",
+        "epoch": 10,
+        "next_epoch_stake": "18446744073709551616",
+        "next_epoch_total": "18446744073709551616",
+        "ok": true,
+        "signer_count": 2,
+        "slot": 1050
+      }
+    },
+    {
+      "id": "proof_duplicate_signer_three_copies",
+      "kind": "direct_proof",
+      "lean": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
+        "ok": true,
+        "signer_count": 2,
+        "slot": 1050
+      },
+      "match": true,
+      "rust": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 10,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
+        "ok": true,
+        "signer_count": 2,
+        "slot": 1050
+      }
+    },
+    {
+      "id": "proof_late_rotation_historical_key",
+      "kind": "direct_proof",
+      "lean": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 11,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
+        "ok": true,
+        "signer_count": 2,
+        "slot": 1199
+      },
+      "match": true,
+      "rust": {
+        "block": 1,
+        "current_epoch_stake": "65",
+        "current_epoch_total": "100",
+        "epoch": 11,
+        "next_epoch_stake": "65",
+        "next_epoch_total": "100",
+        "ok": true,
+        "signer_count": 2,
+        "slot": 1199
       }
     },
     {
@@ -1145,5 +1268,5 @@
       ]
     }
   ],
-  "total": 58
+  "total": 61
 }

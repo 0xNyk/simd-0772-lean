@@ -145,4 +145,24 @@ theorem permanent_gap_stops_reporting :
     highestContiguous t = some 10 ∧ reportable t = some (cp 10 1050 1) := by
   decide
 
+
+/-- With epoch 10 proved and epoch 12 proved, but no proof for epoch 11,
+the later checkpoint is withheld. This is the reporting consequence of
+`gap_allows_conflicting_direct_proofs`. -/
+theorem gap_fork_later_epoch_withheld :
+    let tr : Tracker := ⟨10, [cp 10 1050 1, cp 12 1250 2]⟩
+    highestContiguous tr = some 10 ∧
+    withheld tr (cp 12 1250 2) = true ∧
+    reportable tr = some (cp 10 1050 1) := by
+  decide
+
+/-- A checkpoint is released when it is stored and its epoch is inside the
+contiguous prefix starting at activation. -/
+def released (tr : Tracker) (c : Checkpoint) : Bool :=
+  tr.verified.contains c &&
+    match highestContiguous tr with
+    | none => false
+    | some h => decide (c.epoch ≤ h)
+
 end Simd0772Lean
+
