@@ -239,7 +239,7 @@ The adjacent links are the conclusions of same-epoch and adjacent-epoch safety. 
 Pinned HEAD `38b2e871fa33d70b6bbceb16dc84b3ae55e88759` (Dec 27, 2026, 9:11 AM CET).
 
 Matches:
-- PDA seeds `[vote_account, b"pq_finalization_vote_pubkey"]` (`program/src/pda.rs` lines 25-26, comment at line 23).
+- PDA seeds `[vote_account, b"pq_finalization_vote_pubkey"]` (suffix constant `program/src/pda.rs` line 25, derivation at line 139).
 - Discriminant `PQF1` (`program/src/state.rs` line 16).
 - Activation delay 2, so a key set in epoch E activates at E+2 (`program/src/pda.rs` line 21; `register_key.rs` lines 243-245).
 - A pending change locks once the current epoch reaches E+1 (`register_key.rs` lines 260-262).
@@ -251,13 +251,13 @@ Matches:
 - Slot range check when the caller binds a range (`finality.rs` lines 648-655).
 - `FinalityTracker` reports only through the highest contiguous proven epoch (`finality.rs` `highest_continuous_epoch`).
 
-Divergences and bugs:
+Divergences (differences from the merged spec text, or stricter implementation choices; not claims of exploitable bugs):
 - **Rotated-key votes.** Spec line 363: verify each signature using the vote account's ML-DSA-44 key for epoch E. The SDK comment at `finality.rs` lines 18-19 says a validator who rotated across E to E+1 must sign with both keys to enter S. The code at lines 793-800 inserts the account into `verified_e1` from an E-key signature only when the key did not rotate. Vector `proof_late_rotation_historical_key` is accepted by Lean (signers 1 and 2) and by `0xNyk/simd-0772-verifier`, and rejected by the SDK (counted signer 1 only). `tracker_qavvi_late_rotation` diverges on the last step for the same reason.
 - **u64 total stake.** `EpochInputs::try_new` returns `StakeOverflow` when the sum of u64 stakes exceeds `u64` (`finality.rs` lines 70-80). Two stakes of `2^63` overflow. Lean and the nyk verifier accept the proof.
 - **Record layout.** Spec PDA data is exactly 1,316 bytes. `VoteKeyRecord` is 4,008 bytes (`state.rs` line 37) and stores previous and pending keys.
 - **Uniqueness mechanism.** Spec excludes every account that shares a key inside one epoch's eligible set. `KeyClaim` keeps the first claimant and rejects a later different vote account (`register_key.rs` line 198, `DuplicateKey`).
 - **Cross-epoch shared keys.** `find_shared_key_exclusions` (`finality.rs` lines 441-467) unions key owners across E and E+1, so sharing across the two epochs excludes both accounts. The spec's uniqueness rule is per admitted set.
-- **Vote-state versions.** Spec requires rejecting versions before v4. `verify_vote_account_and_withdrawer` (`state.rs` lines 472-476) also accepts versions 1 and 2.
+- **Vote-state versions.** Spec line 173 requires `VoteStateV4` or a compatible later version. `verify_vote_account_and_withdrawer` (`state.rs` lines 472-476) also accepts vote-state discriminants 1 and 2, which its own comment (lines 469-470) labels `V1_14_11` and `V3`.
 - **Instruction encoding.** Registration is a separate program, not Vote Program discriminant 21 / 22.
 - **Equivocation removal.** Proven equivocators are removed from the counted set (`finality.rs` lines 815-816). The spec does not state that removal. It is stricter about acceptance.
 - **Tracker slot monotonicity.** The SDK rejects neighboring proven epochs whose slots are not strictly increasing. The spec text requires contiguous proofs, not this slot order.
