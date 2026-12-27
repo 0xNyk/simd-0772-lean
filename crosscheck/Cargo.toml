@@ -1,0 +1,9 @@
+[package]
+name = "simd-0772-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+simd-0772-verifier = { path = "/tmp/simd-0772-verifier-v020" }
+serde_json = "1"

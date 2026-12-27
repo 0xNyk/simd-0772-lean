@@ -1,0 +1,48 @@
+name: lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake build
+        run: |
+          lake build 2>&1 | tee build.log
+          if grep -qE "warning:|error:" build.log; then echo "warnings or errors"; exit 1; fi
+
+      - name: leanchecker
+        run: |
+          lake env leanchecker Simd0772Lean.Bytes Simd0772Lean.Registration Simd0772Lean.Wire \
+            Simd0772Lean.Admission Simd0772Lean.Reassembly Simd0772Lean.Quorum \
+            Simd0772Lean.Safety Simd0772Lean.Tracker Simd0772Lean.Vectors
+
+      - name: Conformance vectors
+        run: |
+          cp vectors/conformance.json "$RUNNER_TEMP/conformance.committed.json"
+          lake exe simd-0772-vectors
+          cmp vectors/conformance.json "$RUNNER_TEMP/conformance.committed.json"
+
+      - name: Axiom audit
+        run: |
+          lake env lean Audit.lean | tee audit.txt
+          if grep -q sorryAx audit.txt; then echo "sorryAx found"; exit 1; fi
+          if grep -E "depends on axioms" audit.txt | grep -vE "\[(propext|Quot.sound|Classical.choice)(, (propext|Quot.sound|Classical.choice))*\]" ; then
+            echo "unexpected axiom"; exit 1
+          fi
+          if grep -rnE "native_decide|partial def|^axiom " Simd0772Lean Main.lean; then
+            echo "banned construct"; exit 1
+          fi

@@ -1,0 +1,10 @@
+name = "simd-0772-lean"
+version = "0.1.0"
+defaultTargets = ["Simd0772Lean", "simd-0772-vectors"]
+
+[[lean_lib]]
+name = "Simd0772Lean"
+
+[[lean_exe]]
+name = "simd-0772-vectors"
+root = "Main"
